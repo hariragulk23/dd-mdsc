@@ -575,3 +575,39 @@ html.pt-in .pt { transform: translateY(0); visibility: visible; transition: tran
   html[lang="en"] .site-nav a.lang-switch:not(.btn):hover, html[lang="en"] .site-nav a.lang-switch:not(.btn):focus-visible { color: var(--crema) !important; }
   html[lang="en"] .nav-open .site-header .lang-switch--bar { color: var(--tinta) !important; }
 }
+
+/* ---------- Botón flotante de WhatsApp (preguntas; lo crea main.js) ---------- */
+.wa-fab {
+  position: fixed; z-index: 80;
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366; color: #fff; text-decoration: none;
+  box-shadow: 0 0 0 2px var(--tinta, #231915), 0 6px 18px rgba(35, 25, 21, .3);
+}
+.wa-fab svg { display: block; flex: none; }
+.wa-fab:hover { background: #1fbd5a; }
+.wa-fab:focus-visible { outline: 3px solid #1D4F91; outline-offset: 5px; }
+.wa-fab__label { display: none; }
+/* Las páginas con tienda ya tienen el carrito abajo a la derecha: el botón pasa a la izquierda */
+.js-shop .wa-fab { right: auto; left: calc(18px + env(safe-area-inset-left, 0px)); }
+/* Sube por encima de la barra de compra de las fichas de café (móvil) */
+.has-sticky .wa-fab { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+/* Fuera de juego: carrito abierto, menú abierto, pie a la vista, escribiendo en un formulario, impresión */
+.is-cart-open .wa-fab, .nav-open .wa-fab, .wa-fab.is-foot, .wa-fab.is-typing { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (max-width: 760px) { .wa-fab--home { display: none; } }
+@media (hover: hover) and (min-width: 960px) {
+  .wa-fab__label {
+    display: block; position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+    padding: 8px 14px; border-radius: 999px; background: var(--tinta, #231915); color: var(--crema, #F1ECE6);
+    font: 700 14px/1 var(--sans, sans-serif); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none;
+  }
+  .js-shop .wa-fab__label { right: auto; left: calc(100% + 10px); }
+  .wa-fab:hover .wa-fab__label, .wa-fab:focus-visible .wa-fab__label { opacity: 1; visibility: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wa-fab { transition: opacity .2s ease, visibility 0s linear 0s, background-color .2s ease; }
+  .wa-fab__label { transition: opacity .2s ease; }
+}
+@media print { .wa-fab { display: none !important; } }
