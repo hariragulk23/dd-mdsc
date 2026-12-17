@@ -34,6 +34,17 @@
     navEl.insertBefore(shopLink, navEl.firstChild);
   }
 
+  /* ---------- Enlace a «Crea tu marca» en el menú y el pie (páginas legales; solo en español) ---------- */
+  if (!EN) {
+    if (navEl && !navEl.querySelector('a[href$="crea-tu-marca.html"], a[href="/crea-tu-marca"]')) {
+      var brandLink = document.createElement('a');
+      brandLink.href = 'crea-tu-marca.html';
+      brandLink.textContent = 'Crea tu marca';
+      navEl.insertBefore(brandLink, navEl.querySelector('a[href$="guias.html"], a[href="/guias"]') || navEl.querySelector('.btn'));
+    }
+    document.querySelectorAll('.site-footer a[href$="servicios.html#crea-tu-marca"]').forEach(function (a) { a.setAttribute('href', 'crea-tu-marca.html'); });
+  }
+
   /* ---------- Botón flotante de WhatsApp (solo preguntas; el número sale del enlace del pie) ---------- */
   (function () {
     var src = document.querySelector('.site-footer a[href*="wa.me/"]');
