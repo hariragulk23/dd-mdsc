@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
 <link rel="stylesheet" href="assets/css/style.css?v=8">
 <link rel="stylesheet" href="assets/css/home.css?v=1">
+<link rel="stylesheet" href="assets/css/marca-portada.css?v=1">
 <link rel="stylesheet" href="assets/css/fq.css?v=1">
 <script>try{if(sessionStorage.getItem('pt')){document.documentElement.classList.add('pt-in');sessionStorage.removeItem('pt');setTimeout(function(){document.documentElement.classList.remove('pt-in')},2500)}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre café de especialidad y café normal?", "acceptedAnswer": {"@type": "Answer", "text": "La puntuación en cata (80 puntos o más según la SCA), el origen trazable y un tueste pensado para mostrar el sabor del grano, no para taparlo."}}, {"@type": "Question", "name": "¿Por qué cuesta más?", "acceptedAnswer": {"@type": "Answer", "text": "Hay más trabajo en cada paso: cosecha selectiva, procesos cuidados, lotes pequeños y tueste reciente. Y a menudo un precio más justo para quien cultiva."}}, {"@type": "Question", "name": "¿Necesito una cafetera cara para prepararlo en casa?", "acceptedAnswer": {"@type": "Answer", "text": "No. Un gotero tipo V60, una báscula y café recién molido bastan para empezar. Prueba la calculadora de nuestras guías."}}, {"@type": "Question", "name": "¿Vendéis café online?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, puedes comprar nuestros cafés en la tienda online de Madrid Specialty Coffee, en grano o molido al hacer tu pedido, con pago por tarjeta. Para negocios y volúmenes mayores, trabajamos también con café tostado a medida."}}, {"@type": "Question", "name": "¿Cuánto cuesta una asesoría?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del proyecto. Cuéntanos qué necesitas y te enviamos un presupuesto sin compromiso."}}]}</script>
@@ -92,6 +93,28 @@
 <div class="wrap">
 <h2 class="h-xl">Cada taza empieza mucho antes de llegar a Madrid.</h2>
 <p class="lead">En una finca, a miles de kilómetros. Te contamos el viaje completo y te ayudamos a recorrerlo.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="mp" data-mp aria-labelledby="mp-title">
+<div class="mp-pin">
+<div class="mp-stage"><img src="assets/images/marca-bolsa.webp" alt="Bolsa de café kraft con la etiqueta de una marca propia" width="900" height="1000" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>
+<div class="wrap" style="height:100%">
+<div class="mp-copy">
+<h2 id="mp-title">Tu propia marca de café</h2>
+<p class="lead">Para cafeterías, pastelerías, hoteles y empresas. Tú diseñas la bolsa; nosotros tostamos, envasamos y te la enviamos.</p>
+<form class="mp-form" action="crea-tu-marca.html">
+<label for="mp-nombre">Escribe el nombre y míralo en la bolsa</label>
+<div class="mp-row"><input id="mp-nombre" name="marca" type="text" maxlength="28" autocomplete="organization" placeholder="Tu marca"><button class="btn btn--primary" type="submit">Diseñar mi bolsa</button></div>
+</form>
+<div class="mp-caps" aria-hidden="true">
+<p data-mp-cap class="is-on"><b>Empieza con una bolsa en blanco</b>Tres tipos, en kraft, mate o metalizada.</p>
+<p data-mp-cap><b>Ponle tu etiqueta</b>Con tu logo o solo con tu nombre.</p>
+<p data-mp-cap><b>Cámbialo todo en un clic</b>Color, letra, papel y café.</p>
+<p data-mp-cap><b>Pídela en 250 g, 500 g o 1 kg</b>Desde 20 bolsas, con presupuesto en 12 horas.</p>
+</div>
 </div>
 </div>
 </div>
@@ -512,6 +535,7 @@
 <script defer src="assets/js/vendor/lenis.min.js"></script>
 <script defer src="assets/js/main.js"></script>
 <script defer src="assets/js/home.js?v=2"></script>
+<script defer src="assets/js/marca-portada.js?v=1"></script>
 <script src="assets/js/fq.js" defer></script>
 </body>
 </html>

@@ -10,10 +10,10 @@
 <meta property="og:title" content="Crea tu marca de café | Madrid Specialty Coffee">
 <meta property="og:description" content="Diseña tu bolsa de café con tu logo y recibe diseño y presupuesto en 12 horas. Para cafeterías, pastelerías, hoteles y empresas.">
 <meta property="og:url" content="https://madridspecialtycoffee.com/crea-tu-marca">
-<meta property="og:image" content="https://madridspecialtycoffee.com/assets/images/og-default.jpg">
+<meta property="og:image" content="https://madridspecialtycoffee.com/assets/images/og-crea-tu-marca.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Madrid Specialty Coffee, café de especialidad">
+<meta property="og:image:alt" content="Bolsas de café con marcas propias diseñadas en Madrid Specialty Coffee">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#231915">
@@ -22,7 +22,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/ibarra-real-nova-latin.woff2">
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
 <link rel="stylesheet" href="assets/css/style.css?v=8">
-<link rel="stylesheet" href="assets/css/configurador.css?v=1">
+<link rel="stylesheet" href="assets/css/configurador.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,171 +85,132 @@
 
 <main id="contenido">
 
-<section class="cfg-hero">
-<div class="wrap">
+<!-- ================= ESTUDIO 3D ================= -->
+<section class="studio is-intro" id="configurador" data-escena="estudio" aria-label="Diseña tu bolsa de café">
+<div class="st-stage" id="st-stage">
+<div class="st-bg" aria-hidden="true"><i class="st-bg-a"></i><i class="st-bg-b"></i><i class="st-bg-c"></i></div>
+<canvas id="st-canvas" tabindex="0" role="img" aria-label="Vista previa en 3D de tu bolsa de café. Arrastra o usa las flechas para girarla."></canvas>
+<div class="st-flat" id="st-flat" hidden></div>
+<div class="st-load" id="st-load" aria-hidden="true"><i></i></div>
+<div class="st-views" role="group" aria-label="Vista de la bolsa">
+<button type="button" data-vista="frente" aria-pressed="true">Frente</button>
+<button type="button" data-vista="dorso" aria-pressed="false">Dorso</button>
+<button type="button" data-vista="gama" aria-pressed="false">Tres tamaños</button>
+</div>
+<div class="st-tools">
+<div class="st-scenes" id="st-escenas" role="group" aria-label="Ambiente"></div>
+<button type="button" class="st-tool" id="st-foto">Ver la foto</button>
+<button type="button" class="st-tool" id="st-compartir">Copiar enlace</button>
+</div>
+<p class="st-hint" id="st-hint">Arrastra para girar</p>
+<p class="st-example" id="st-example" hidden>Marca de ejemplo</p>
+<p class="st-toast" id="st-toast" role="status" aria-live="polite"></p>
+</div>
+
+<div class="st-intro" id="st-intro">
 <p class="crumbs"><a href="index.html">Inicio</a> / <a href="servicios.html">Servicios</a> / Crea tu marca</p>
-<div class="cfg-hero-row">
-<div>
-<h1 class="h-xl">Crea tu marca de café</h1>
-<p class="lead">Sube tu logo o escribe el nombre de tu marca y te proponemos diseños al momento. Ajusta la bolsa, la etiqueta y el café, y mírala en 3D. Te enviamos el diseño final y el presupuesto en 12 horas.</p>
-</div>
-<ul class="cfg-promise">
-<li><strong>Diseño al momento</strong><span>Ves tu bolsa mientras eliges</span></li>
-<li><strong>Pedido mínimo claro</strong><span>Desde 20 bolsas por formato</span></li>
-<li><strong>Presupuesto en 12 h</strong><span>Sin llamadas ni esperas</span></li>
-</ul>
-</div>
-</div>
-</section>
-
-<!-- ================= CONFIGURADOR ================= -->
-<section class="cfg" id="configurador" aria-label="Configurador de tu bolsa de café">
-<div class="cfg-grid">
-
-<!-- Vista previa -->
-<div class="cfg-stage">
-<div class="cfg-stage-inner">
-<div class="cfg-views" role="group" aria-label="Vista">
-<button type="button" class="cfg-view" data-vista="frente" aria-pressed="true">Frente</button>
-<button type="button" class="cfg-view" data-vista="dorso" aria-pressed="false">Dorso</button>
-<button type="button" class="cfg-view" data-vista="gama" aria-pressed="false">Gama</button>
-<button type="button" class="cfg-view" data-vista="3d" aria-pressed="false" id="cfg-btn-3d">3D</button>
-</div>
-<div class="cfg-canvas-wrap">
-<canvas id="cfg-canvas" role="img" aria-label="Vista previa de tu bolsa de café"></canvas>
-<canvas id="cfg-3d" aria-label="Bolsa en 3D: arrastra para girarla" hidden></canvas>
-<p class="cfg-3d-hint" id="cfg-3d-hint" hidden>Arrastra para girar</p>
-</div>
-<div class="cfg-stage-foot">
-<div class="cfg-scenes" role="group" aria-label="Fondo" id="cfg-escenas"></div>
-<p class="cfg-dims" id="cfg-dims"></p>
-<div class="cfg-stage-tools">
-<button type="button" class="cfg-tool" id="cfg-descargar">Descargar diseño</button>
-<button type="button" class="cfg-tool" id="cfg-compartir">Copiar enlace</button>
-</div>
-</div>
-<p class="cfg-toast" id="cfg-toast" role="status" aria-live="polite"></p>
-</div>
+<h1>Crea tu marca de café</h1>
+<p class="lead">Escribe un nombre y míralo en una bolsa de verdad. Tú la diseñas; nosotros tostamos, envasamos y te la enviamos.</p>
+<form class="st-start" id="st-start" action="#configurador">
+<label for="st-nombre0">¿Cómo se llama tu marca?</label>
+<div class="st-start-row"><input type="text" id="st-nombre0" maxlength="28" autocomplete="organization" placeholder="Escribe el nombre"><button class="btn btn--primary" type="submit"><span>Diseñar mi bolsa</span></button></div>
+<label class="st-start-logo" for="o-logo">o empieza subiendo tu logo</label>
+</form>
+<ul class="st-facts"><li>Desde <b id="st-min">20</b> bolsas</li><li>Diseño y presupuesto en <b>12 h</b></li><li>Etiqueta legal incluida</li></ul>
 </div>
 
-<!-- Panel de pasos -->
-<div class="cfg-panel">
-<nav class="cfg-steps" aria-label="Pasos">
-<ol id="cfg-stepnav"></ol>
-</nav>
+<div class="st-panel" id="st-panel" data-lenis-prevent>
+<nav class="st-nav" aria-label="Pasos"><ol id="st-steps"></ol></nav>
+<div class="st-body" id="st-body">
 
-<div class="cfg-body">
-
-<section class="cfg-step" data-step="1" aria-labelledby="t1">
-<h2 class="cfg-title" id="t1"><span>1</span> Tu marca</h2>
-<p class="cfg-help">Sube tu logo o escribe el nombre de tu marca: te proponemos diseños al momento.</p>
+<section class="st-step" data-step="1" aria-labelledby="t1" hidden>
+<h2 id="t1" tabindex="-1">Tu marca</h2>
 <div class="cfg-upload" id="o-upload">
 <input type="file" id="o-logo" accept="image/png,image/jpeg,image/webp" class="sr">
-<label for="o-logo" class="cfg-drop" id="o-drop">
-<strong>Sube tu logo</strong>
-<span>PNG, JPG o WebP · máx. 5 MB · arrástralo aquí</span>
-</label>
+<label for="o-logo" class="cfg-drop" id="o-drop"><strong>Sube tu logo</strong><span>PNG, JPG o WebP, hasta 5 MB. También puedes arrastrarlo aquí.</span></label>
 <div class="cfg-logo-ok" id="o-logo-ok" hidden>
-<span class="cfg-logo-thumb" id="o-logo-thumb"></span>
-<span id="o-logo-nombre"></span>
-<span class="cfg-palette" id="o-paleta" aria-label="Colores de tu logo"></span>
+<span class="cfg-logo-thumb" id="o-logo-thumb"></span><span id="o-logo-nombre"></span><span class="cfg-palette" id="o-paleta" aria-label="Colores de tu logo"></span>
 <button type="button" class="cfg-link" id="o-logo-quitar">Quitar</button>
 </div>
-<p class="cfg-warn" id="o-logo-error" hidden></p>
+<p class="cfg-warn" id="o-logo-error" role="alert" hidden></p>
 </div>
-<label class="cfg-field">Nombre de tu marca
-<input type="text" id="o-nombre" maxlength="28" autocomplete="organization"></label>
-<div class="cfg-props-head">
-<h3 class="cfg-sub">Propuestas para ti</h3>
-<button type="button" class="cfg-link" id="o-sorpresa">Sorpréndeme</button>
+<label class="cfg-check" id="o-connombre-wrap" hidden><input type="checkbox" id="o-connombre"> <span>Escribir también el nombre junto al logo</span></label>
+<div class="st-two">
+<label class="cfg-field">Nombre de tu marca <input type="text" id="o-nombre" maxlength="28" autocomplete="organization"></label>
+<label class="cfg-field">Frase corta (opcional) <input type="text" id="o-lema" maxlength="36"></label>
 </div>
-<div class="cfg-props" id="o-propuestas" aria-live="polite"></div>
-<label class="cfg-field">Frase corta (opcional)
-<input type="text" id="o-lema" maxlength="36"></label>
 <div class="cfg-chips" id="o-lemas" aria-label="Ideas de frase"></div>
-<div class="cfg-estilo" id="o-estilo-wrap">
-<h3 class="cfg-sub">Sin logo: estilo de marca</h3>
-<fieldset class="cfg-pills" id="o-estilo"><legend class="sr">Estilo de marca sin logo</legend></fieldset>
-</div>
+<div id="o-estilo-wrap"><h3>Sin logo, tu nombre se ve como</h3><fieldset class="cfg-pills" id="o-estilo"><legend class="sr">Estilo de marca sin logo</legend></fieldset></div>
+<div class="cfg-props-head"><h3>Diseños para ti</h3><button type="button" class="cfg-link" id="o-sorpresa">Sorpréndeme</button></div>
+<div class="cfg-props" id="o-propuestas"></div>
 </section>
 
-<section class="cfg-step" data-step="2" aria-labelledby="t2" hidden>
-<h2 class="cfg-title" id="t2"><span>2</span> Tipo de bolsa</h2>
+<section class="st-step" data-step="2" aria-labelledby="t2" hidden>
+<h2 id="t2" tabindex="-1">La bolsa</h2>
 <fieldset class="cfg-cards" id="o-tipo"><legend class="sr">Tipo de bolsa</legend></fieldset>
-<h3 class="cfg-sub">Extras</h3>
+<h3>Color</h3>
+<fieldset class="cfg-swatches" id="o-color"><legend class="sr">Color de la bolsa</legend></fieldset>
+<p class="cfg-note" id="o-color-nota"></p>
+<h3>Tamaño</h3>
+<fieldset class="cfg-pills" id="o-formato"><legend class="sr">Formato</legend></fieldset>
+<p class="cfg-help" id="o-formato-medidas"></p>
+<h3>Extras</h3>
 <div class="cfg-checks" id="o-extras"></div>
 </section>
 
-<section class="cfg-step" data-step="3" aria-labelledby="t3" hidden>
-<h2 class="cfg-title" id="t3"><span>3</span> Formato</h2>
-<p class="cfg-help">El tamaño de la bolsa de la vista previa. En el paso 8 puedes pedir varios formatos con el mismo diseño. Mira la vista <button type="button" class="cfg-link" data-vista="gama">Gama</button> para verlos juntos.</p>
-<fieldset class="cfg-pills" id="o-formato"><legend class="sr">Formato</legend></fieldset>
-<p class="cfg-note" id="o-formato-medidas"></p>
-</section>
-
-<section class="cfg-step" data-step="4" aria-labelledby="t4" hidden>
-<h2 class="cfg-title" id="t4"><span>4</span> Color de la bolsa</h2>
-<fieldset class="cfg-swatches" id="o-color"><legend class="sr">Color de la bolsa</legend></fieldset>
-<p class="cfg-note" id="o-color-nota"></p>
-</section>
-
-<section class="cfg-step" data-step="5" aria-labelledby="t5" hidden>
-<h2 class="cfg-title" id="t5"><span>5</span> Etiqueta</h2>
-<h3 class="cfg-sub">Forma</h3>
+<section class="st-step" data-step="3" aria-labelledby="t3" hidden>
+<h2 id="t3" tabindex="-1">La etiqueta</h2>
+<fieldset class="cfg-tpls" id="o-plantilla"><legend class="sr">Plantilla</legend></fieldset>
+<h3>Color del diseño</h3>
+<fieldset class="cfg-swatches cfg-swatches--sm" id="o-texto"><legend class="sr">Color del diseño</legend></fieldset>
+<h3>Fondo</h3>
+<fieldset class="cfg-swatches cfg-swatches--sm" id="o-fondo"><legend class="sr">Fondo de la etiqueta</legend></fieldset>
+<h3>Letra</h3>
+<fieldset class="cfg-pills" id="o-fuente"><legend class="sr">Letra</legend></fieldset>
+<h3>Forma y medida</h3>
 <fieldset class="cfg-pills" id="o-forma"><legend class="sr">Forma de la etiqueta</legend></fieldset>
-<h3 class="cfg-sub">Medida (mm)</h3>
 <fieldset class="cfg-pills" id="o-medida"><legend class="sr">Medida de la etiqueta</legend></fieldset>
 <div class="cfg-custom" id="o-medida-custom" hidden>
-<label>Ancho <input type="number" id="o-ancho" inputmode="numeric"> mm</label>
-<label>Alto <input type="number" id="o-alto" inputmode="numeric"> mm</label>
+<label><span>Ancho</span> <input type="number" id="o-ancho" inputmode="numeric"> mm</label>
+<label><span>Alto</span> <input type="number" id="o-alto" inputmode="numeric"> mm</label>
 </div>
 <p class="cfg-warn" id="o-medida-aviso" hidden></p>
-<h3 class="cfg-sub">Papel</h3>
+<h3>Papel</h3>
 <fieldset class="cfg-pills" id="o-papel"><legend class="sr">Papel de la etiqueta</legend></fieldset>
-<h3 class="cfg-sub">Posición en la bolsa</h3>
-<input type="range" class="cfg-range" id="o-posicion" min="-100" max="100" step="1" aria-label="Posición vertical de la etiqueta">
-<div class="cfg-scale"><span>Más arriba</span><span>Centro</span><span>Más abajo</span></div>
+<fieldset class="cfg-pills" id="o-acabado"><legend class="sr">Acabado de la etiqueta</legend></fieldset>
+<label class="cfg-field">Altura en la bolsa <input type="range" class="cfg-range" id="o-posicion" min="-100" max="100" step="1"></label>
+<div id="o-logo-ajustes" hidden>
+<label class="cfg-field">Tamaño del logo <input type="range" class="cfg-range" id="o-logo-escala" min="40" max="100" step="1"></label>
+<label class="cfg-check"><input type="checkbox" id="o-fondo-blanco"> <span>Quitar el fondo blanco del logo</span></label>
+<p class="cfg-help">Para imprimir te pediremos el logo en vector (PDF, AI o SVG) por email, si lo tienes.</p>
+</div>
 </section>
 
-<section class="cfg-step" data-step="6" aria-labelledby="t6" hidden>
-<h2 class="cfg-title" id="t6"><span>6</span> Diseño de la etiqueta</h2>
-<h3 class="cfg-sub">Plantilla</h3>
-<fieldset class="cfg-cards cfg-cards--3" id="o-plantilla"><legend class="sr">Plantilla</legend></fieldset>
-<h3 class="cfg-sub">Letra</h3>
-<fieldset class="cfg-pills" id="o-fuente"><legend class="sr">Letra</legend></fieldset>
-<h3 class="cfg-sub">Fondo de la etiqueta</h3>
-<fieldset class="cfg-swatches cfg-swatches--sm" id="o-fondo"><legend class="sr">Fondo de la etiqueta</legend></fieldset>
-<h3 class="cfg-sub">Color del texto</h3>
-<fieldset class="cfg-swatches cfg-swatches--sm" id="o-texto"><legend class="sr">Color del texto</legend></fieldset>
-<label class="cfg-field">Tamaño del logo
-<input type="range" class="cfg-range" id="o-logo-escala" min="30" max="100" step="1"></label>
-<label class="cfg-check"><input type="checkbox" id="o-fondo-blanco"> Quitar el fondo blanco del logo</label>
-<p class="cfg-help">Si tienes el logo en vector (PDF, AI o SVG), te lo pediremos después por email para la impresión.</p>
-</section>
-
-<section class="cfg-step" data-step="7" aria-labelledby="t7" hidden>
-<h2 class="cfg-title" id="t7"><span>7</span> Tu café</h2>
-<fieldset class="cfg-list" id="o-cafe"><legend class="sr">Café</legend></fieldset>
-<h3 class="cfg-sub">Tueste</h3>
+<section class="st-step" data-step="4" aria-labelledby="t4" hidden>
+<h2 id="t4" tabindex="-1">Tu café</h2>
+<h3>¿Cómo lo vas a servir?</h3>
+<fieldset class="cfg-pills" id="o-uso"><legend class="sr">Uso</legend></fieldset>
+<h3>¿Qué sabor buscas?</h3>
+<fieldset class="cfg-pills" id="o-sabor"><legend class="sr">Sabor</legend></fieldset>
+<div class="cfg-checks cfg-checks--row"><label class="cfg-check"><input type="checkbox" id="o-decaf"> <span>Descafeinado</span></label><label class="cfg-check"><input type="checkbox" id="o-eco"> <span>Grano ecológico</span></label></div>
+<h3 id="o-cafe-t">Nuestros cafés</h3>
+<fieldset class="cfg-cafes" id="o-cafe" aria-labelledby="o-cafe-t"><legend class="sr">Café</legend></fieldset>
+<h3>Tueste</h3>
 <fieldset class="cfg-pills" id="o-tueste"><legend class="sr">Tueste</legend></fieldset>
-<h3 class="cfg-sub">Grano o molido</h3>
+<h3>En grano o molido</h3>
 <fieldset class="cfg-pills" id="o-molienda"><legend class="sr">Grano o molido</legend></fieldset>
-<p class="cfg-note">La información legal de la etiqueta trasera (denominación, peso, lote, consumo preferente…) la preparamos nosotros. Mírala en la vista <button type="button" class="cfg-link" data-vista="dorso">Dorso</button>.</p>
+<p class="cfg-note">La información obligatoria de la etiqueta trasera la preparamos nosotros. <button type="button" class="cfg-link" data-vista="dorso">Ver el dorso</button></p>
 </section>
 
-<section class="cfg-step" data-step="8" aria-labelledby="t8" hidden>
-<h2 class="cfg-title" id="t8"><span>8</span> Cantidad</h2>
-<p class="cfg-help">Número de bolsas por formato. Puedes combinar formatos con el mismo diseño.</p>
+<section class="st-step" data-step="5" aria-labelledby="t5" hidden>
+<h2 id="t5" tabindex="-1">Tu pedido</h2>
+<p class="cfg-help">Elige cuántas bolsas quieres de cada tamaño. Todas llevan el mismo diseño.</p>
 <div class="cfg-qty" id="o-cantidades"></div>
-<h3 class="cfg-sub">¿Cada cuánto?</h3>
+<h3>¿Cada cuánto?</h3>
 <fieldset class="cfg-pills" id="o-frecuencia"><legend class="sr">Frecuencia</legend></fieldset>
 <div class="cfg-total" id="o-total" aria-live="polite"></div>
-</section>
-
-<section class="cfg-step" data-step="9" aria-labelledby="t9" hidden>
-<h2 class="cfg-title" id="t9"><span>9</span> Pide tu diseño y presupuesto</h2>
-<p class="cfg-help">Te enviamos el diseño final y el presupuesto en <strong>12 horas</strong>. Sin compromiso.</p>
-<div id="o-resumen"></div>
+<h3 class="st-send-t">Recibe tu diseño y presupuesto en 12 horas</h3>
+<details class="st-recap"><summary>Resumen de tu diseño</summary><div id="o-resumen"></div></details>
 <form class="form cfg-form" id="cfg-form" name="crea-tu-marca" method="POST" action="gracias-marca.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="crea-tu-marca">
 <p class="hidden"><label>No rellenar <input name="bot-field"></label></p>
@@ -275,23 +236,18 @@
 </form>
 </section>
 
-</div><!-- /cfg-body -->
+</div>
+<div class="st-foot">
+<button type="button" class="st-back" id="st-prev">Atrás</button>
+<p class="st-sum" id="st-sum"></p>
+<button type="button" class="btn btn--primary" id="st-next"><span>Siguiente</span></button>
+</div>
+</div>
 
-<div class="cfg-nav">
-<button type="button" class="btn btn--ghost" id="cfg-prev">Atrás</button>
-<button type="button" class="btn btn--primary" id="cfg-next">Siguiente</button>
-</div>
-</div><!-- /cfg-panel -->
-</div>
-
-<!-- Barra resumen -->
-<div class="cfg-bar" id="cfg-bar">
-<div class="cfg-bar-inner">
-<p class="cfg-bar-text" id="cfg-bar-text"></p>
-<p class="cfg-bar-moq" id="cfg-bar-moq"></p>
-<button type="button" class="btn btn--primary" id="cfg-bar-cta"><span>Pedir <span class="cfg-hide-sm">diseño y </span>presupuesto</span></button>
-</div>
-</div>
+<dialog class="st-dialog" id="st-dialog" aria-label="Foto de tu diseño">
+<img id="st-dialog-img" alt="Tu bolsa de café, delante y detrás">
+<div class="st-dialog-row"><button type="button" class="btn btn--primary" id="st-descargar"><span>Descargar imagen</span></button><button type="button" class="btn btn--ghost" id="st-cerrar"><span>Cerrar</span></button></div>
+</dialog>
 </section>
 
 <!-- ================= CÓMO FUNCIONA ================= -->
@@ -317,6 +273,7 @@
 <div><h3>Lotes pequeños</h3><p class="muted">Pedidos mínimos bajos para empezar sin llenar el almacén.</p></div>
 <div><h3>Repetición fácil</h3><p class="muted">Guardamos tu diseño y tu receta de tueste para cada nuevo pedido.</p></div>
 </div>
+<figure class="cfg-grupo"><img src="assets/images/marca-grupo.webp" alt="Tres bolsas de café con marcas de ejemplo: una negra, una kraft y una clara con etiqueta redonda" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Bruma, La Oliva y Norte son marcas inventadas para enseñar lo que puedes hacer.</figcaption></figure>
 </div>
 </section>
 
@@ -414,7 +371,9 @@
 <script defer src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="assets/js/vendor/lenis.min.js"></script>
 <script defer src="assets/js/main.js"></script>
-<script defer src="assets/js/configurador-config.js?v=1"></script>
-<script defer src="assets/js/configurador.js?v=1"></script>
+<script defer src="assets/js/configurador-config.js?v=2"></script>
+<script defer src="assets/js/configurador-etiqueta.js?v=1"></script>
+<script defer src="assets/js/configurador-3d.js?v=1"></script>
+<script defer src="assets/js/configurador.js?v=2"></script>
 </body>
 </html>
