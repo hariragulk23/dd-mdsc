@@ -378,6 +378,12 @@ p { margin: 0; }
 .compare th, .compare td { text-align: left; padding: 16px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
 .compare thead th { font-family: var(--serif); font-size: 22px; }
 .compare tbody th { font-weight: 700; width: 24%; }
+/* Móvil: las tablas de hasta 3 columnas caben enteras; las de 4 o más se deslizan */
+@media (max-width: 640px) {
+  .compare:not(:has(tr > :nth-child(4))) { min-width: 0; font-size: 15px; line-height: 1.45; }
+  .compare:not(:has(tr > :nth-child(4))) :is(th, td) { padding: 12px 6px; overflow-wrap: break-word; hyphens: auto; }
+  .compare:not(:has(tr > :nth-child(4))) thead th { font-size: 17px; }
+}
 
 /* ---------- Glosario ---------- */
 .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; }
@@ -504,8 +510,8 @@ html.pt-in .pt { transform: translateY(0); visibility: visible; transition: tran
 
 .form-privacy { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: var(--tinta-suave, #5A524D); }
 .form-privacy a { color: var(--tinta, #231915); font-weight: 700; }
-.form-check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 14px; line-height: 1.4; }
-.form-check input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--cereza, #A3132B); }
+.form-check, .form label.form-check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 14px; line-height: 1.4; }
+.form-check input, .form .form-check input { margin-top: 1px; padding: 0; flex: 0 0 auto; width: 20px; min-height: 20px; height: 20px; accent-color: var(--cereza, #A3132B); }
 
 /* Errores de formulario */
 .field-error { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; color: var(--cereza-oscura, #7d0f21); }

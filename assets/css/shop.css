@@ -106,12 +106,18 @@
 .sp-map-grid { position: absolute; inset: 36px 36px 44px 52px; border-left: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); background-image: linear-gradient(var(--linea) 1px, transparent 1px), linear-gradient(90deg, var(--linea) 1px, transparent 1px); background-size: 25% 25%; }
 .sp-axis { position: absolute; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); }
 .sp-axis--x { left: 52px; right: 36px; bottom: 12px; display: flex; justify-content: space-between; }
-.sp-axis--y { left: 10px; top: 36px; bottom: 44px; display: flex; flex-direction: column; justify-content: space-between; writing-mode: vertical-rl; transform: rotate(180deg); }
+.sp-axis--y { left: 10px; top: 36px; bottom: 44px; display: flex; justify-content: space-between; writing-mode: vertical-rl; transform: rotate(180deg); }
 .sp-dot { position: absolute; z-index: 2; transform: translate(-50%, 50%); display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--tinta); }
 .sp-dot span:first-child { width: 22px; height: 22px; border-radius: 50%; background: var(--band); border: 3px solid var(--tinta); box-shadow: 0 4px 12px rgba(35, 25, 21, .25); transition: transform .3s var(--ease); }
 .sp-dot span:last-child { padding: 2px 8px; border-radius: 999px; background: var(--crema); border: 1px solid var(--tinta); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .sp-dot:hover span:first-child, .sp-dot:focus-visible span:first-child { transform: scale(1.35); }
 .sp-dot:focus-visible { outline: 3px solid #1D4F91; outline-offset: 4px; border-radius: 10px; }
+.sp-dot[href*="italian-blend"] span:last-child { position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
+/* Móvil: nombres a la derecha del punto para que no se tapen */
+@media (max-width: 640px) {
+  .sp-dot:is([href*="cafe-colombia"], [href*="colombia-huila"], [href*="india"], [href*="descafeinado"], [href*="decaf"]) span:last-child { position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
+  .sp-dot:is([href*="cafe-colombia"], [href*="colombia-huila"]) span:last-child { transform: translateY(-85%); }
+}
 .sp-map-key { display: grid; gap: 12px; }
 .sp-map-key p { margin: 0; color: var(--tinta-suave); line-height: 1.6; }
 
@@ -321,6 +327,12 @@
 /* Precio por kg */
 .unit-price { margin-left: 8px; font-size: .78em; font-weight: 400; white-space: nowrap; color: var(--tinta-suave, #5A524D); }
 .unit-price::before { content: "· "; }
+/* Tarjetas: precio arriba y precio por kilo debajo, sin partir «250 g» */
+.sp-card .sp-price { line-height: 1.15; white-space: nowrap; }
+.sp-card .unit-price { display: block; margin: 4px 0 0; font-family: var(--sans); font-size: 14px; }
+.sp-card .unit-price::before { content: none; }
 
 /* Fila de confianza: elemento ancho */
 .pd-trust__wide { grid-column: 1 / -1; }
+.pd-price b { white-space: nowrap; }
+@media (max-width: 640px) { .pd-price { flex-wrap: wrap; row-gap: 4px; } }
