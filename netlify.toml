@@ -48,18 +48,6 @@
   status = 404
   force = true
 
-[[redirects]]
-  from = "/madrid"
-  to = "/"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/madrid.html"
-  to = "/"
-  status = 302
-  force = true
-
 [functions]
   directory = "netlify/functions"
 
