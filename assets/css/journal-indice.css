@@ -1,0 +1,9 @@
+.j-index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 28px;margin:0 0 18px;padding-top:22px;border-top:1px solid var(--linea)}
+.j-index h3{font-size:23px;line-height:1.15;margin-bottom:6px}
+.j-index ul{list-style:none;margin:0;padding:0}
+.j-index a{display:block;padding:6px 0;font-size:16px;line-height:1.35;color:var(--tinta)}
+.j-index a:hover{color:var(--cereza)}
+.j-index-q{margin:0 0 40px;font-size:17px}
+.j-index-q a{font-weight:700;color:var(--cereza)}
+@media (max-width:1000px){.j-index{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.j-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.j-index a{padding:9px 0}}
