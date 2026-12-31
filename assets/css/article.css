@@ -78,6 +78,7 @@
 .callout--ojo .callout-tag { color: var(--cereza-oscura); }
 .callout--pruebalo { background: var(--tinta); color: var(--crema); border-left-color: var(--cielo); }
 .callout--pruebalo .callout-tag { color: var(--cielo); }
+.callout--pruebalo a { color: var(--crema); text-decoration-color: currentColor; }
 
 /* ---------- Quiz ---------- */
 .quiz fieldset { border: 0; padding: 0; margin: 0 0 28px; min-width: 0; }

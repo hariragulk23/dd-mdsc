@@ -59,6 +59,8 @@ This folder is public on the web: a new internal file needs a 404 rule in `netli
 ## Content rules
 
 - Do not name or recommend other cafés or competitors (Hari, 28 Dec 2026).
+- Before writing an article, check the Valencia site (`Fdd-vlsc`). Do not publish the same topic on both: flat white, cortado, carajillo and bombón belong to Valencia.
+- Sources for every fact, listed at the end of the article. Alcohol recipes carry the "+18" notice.
 - No invented facts, prices, reviews or promises. Ask Hari when a fact is missing.
 - Madrid Specialty Coffee is an online shop. Never say it has a café, shop or roastery in Madrid.
 - Do not push "café ecológico" claims until the organic certificate covers roasting.
