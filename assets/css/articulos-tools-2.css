@@ -74,3 +74,6 @@
 .qa-find p { margin: 8px 0 0; font-size: 15px; color: var(--tinta-suave); }
 .fq[hidden], .fq__item[hidden] { display: none; }
 @media (max-width: 900px) { .mgx-in--4, .mgx-in--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Gráficos que caben enteros en el móvil */
+.diagram-fit { max-width: 560px; }
+.diagram-fit svg { display: block; width: 100%; height: auto; border-radius: 8px; }
